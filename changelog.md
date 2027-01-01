@@ -1,3 +1,8 @@
+# V1.2.1
+- Updated for Geometry Dash 2.2091 and Geode v6 (targeting Geode v6.2.0)
+- Replaced `gd::vector` with `std::vector` in `GJBaseGameLayerHook` for v6 compatibility
+- Updated GitHub Actions workflow to trigger on `master` pushes
+
 # V1.2.0
 - No longer april fools (sad)
 - Saw hitbox visual fix
