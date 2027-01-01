@@ -1,1 +1,43 @@
+name: Build Geode Mod
 
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - target: win
+          - target: android64
+          - target: android32
+          - target: ios
+          - target: macm1
+          - target: macintel
+    name: Build ${{ matrix.config.target }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        continue-on-error: ${{ matrix.config.target == 'macm1' || matrix.config.target == 'macintel' || matrix.config.target == 'ios' || matrix.config.target == 'android32' }}
+        uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          target: ${{ matrix.config.target }}
+          sdk: given
+          upload: true
+
+  merge:
+    name: Merge Universal Package
+    runs-on: ubuntu-latest
+    # Run even if one of the platforms fails
+    if: "!cancelled()"
+    needs: ["build"]
+    steps:
+      - uses: geode-sdk/build-geode-mod-docker/merge@v1
+        with:
+          upload: true
