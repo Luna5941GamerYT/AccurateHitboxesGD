@@ -1,5 +1,6 @@
 #pragma once
 
+#include <vector>
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include "../ids.h"
@@ -29,7 +30,7 @@ class $modify(GJBaseGameLayerHook, GJBaseGameLayer)
             }
         }
     }
-    void collisionCheckObjects(PlayerObject* object, gd::vector<GameObject*>* objects, int objectCount, float dt) {
+    void collisionCheckObjects(PlayerObject* object, std::vector<GameObject*>* objects, int objectCount, float dt) {
         GJBaseGameLayer::collisionCheckObjects(object, objects, objectCount, dt);
         
         if (GlobalSettings::isModEnabled == false) return;
